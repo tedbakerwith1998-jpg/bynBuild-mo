@@ -1,0 +1,26 @@
+name: arabic_trivia
+description: لعبة أسئلة معرفية بالعربية تعمل بدون إنترنت
+publish_to: 'none'
+version: 2.0.0+2
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.0
+
+# تثبيت نسخة أندرويد من shared_preferences على 2.3.4:
+# الإصدارات الأحدث بتحوّل التخزين لمكتبة jni ومحتاجة CMake و Ninja وقت البناء،
+# وده بيزوّد احتمالية فشل البناء على أي جهاز مفيهوش الأدوات دي.
+dependency_overrides:
+  shared_preferences_android: 2.3.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
